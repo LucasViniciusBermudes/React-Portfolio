@@ -16,6 +16,22 @@
     "title": "Experiência",
     "experience": [
       {
+        "year": "Oct 2025 - Present",
+        "role": "Analista de Suporte Técnico",
+        "company": "LigueLead",
+        "description": "Atuo com suporte técnico, automação de processos e otimização da plataforma. Desenvolvi scripts para limpeza de dados e melhoria de performance, aplicações internas utilizando Python e React com apoio de LLMs, além de documentar processos envolvendo APIs e Webhooks. Também acompanho indicadores via Grafana e gerencio chamados e demandas utilizando Bitrix e Jira.",
+        "technologies": [
+          "Python",
+          "React",
+          "APIs",
+          "Webhooks",
+          "LLMs",
+          "Grafana",
+          "Bitrix",
+          "Jira"
+        ]
+      },
+      {
         "year": "Nov 2024 - Mar 2025",
         "role": "Técnico de TI",
         "company": "Suntec Laser Technology",
@@ -46,6 +62,51 @@
   "projects": {
     "title": "Projetos",
     "project": [
+      {
+        "title": "LoL Champions",
+        "image": "/assets/projects/project6.png",
+        "url": "https://next-league-of-legends-champions.vercel.app/",
+        "description": "Uma plataforma sobre os campeões de League of Legends desenvolvida com Next.js, com funcionalidades de busca e filtragem de campeões, páginas detalhadas com informações sobre habilidades e skins, rotação semanal de campeões gratuitos e busca de invocadores utilizando a API da Riot Games.",
+        "technologies": [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS",
+          "Supabase",
+          "PostgreSQL",
+          "Riot Games API",
+          "Data Dragon",
+          "REST APIs"
+        ]
+      },
+      {
+        "title": "Kanban em Next",
+        "image": "/assets/projects/project7.png",
+        "url": "https://next-kanban-crm.vercel.app/",
+        "description": "Um sistema de CRM desenvolvido com Next.js, focado na organização e gerenciamento de demandas em um quadro Kanban. O projeto permite visualizar e acompanhar tarefas de forma organizada, utilizando uma interface moderna e responsiva.",
+        "technologies": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "Kanban",
+          "Responsive Design"
+        ]
+      },
+      {
+        "title": "API Control em VITE",
+        "image": "/assets/projects/project8.png",
+        "url": "https://vite-api-control-kappa.vercel.app/",
+        "description": "Uma aplicação web desenvolvida com Vite e React, focada no consumo e gerenciamento de dados por meio de APIs. O projeto apresenta uma interface responsiva para interação com recursos de API e demonstra integração com serviços externos e gerenciamento de dados assíncronos.",
+        "technologies": [
+          "Vite",
+          "React",
+          "TypeScript",
+          "REST APIs",
+          "JavaScript",
+          "Design Responsivo"
+        ]
+      },
       {
         "title": "Blog em Angular",
         "image": "/assets/projects/project1.png",

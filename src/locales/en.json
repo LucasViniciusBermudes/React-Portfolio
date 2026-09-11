@@ -16,6 +16,22 @@
     "title": "Experience",
     "experience": [
       {
+        "year": "Oct 2025 - Present",
+        "role": "Technical Support Analyst",
+        "company": "LigueLead",
+        "description": "I work with technical support, process automation, and platform optimization. I have developed scripts for data cleaning and performance improvements, as well as internal applications using Python and React with the support of LLMs. I also document processes involving APIs and Webhooks, monitor real-time indicators through Grafana, and manage support tickets and demands using Bitrix and Jira.",
+        "technologies": [
+          "Python",
+          "React",
+          "APIs",
+          "Webhooks",
+          "LLMs",
+          "Grafana",
+          "Bitrix",
+          "Jira"
+        ]
+      },
+      {
         "year": "Nov 2024 - Mar 2025",
         "role": "IT Technician",
         "company": "Suntec Laser Technology",
@@ -46,6 +62,51 @@
   "projects": {
     "title": "Projects",
     "project": [
+      {
+        "title": "LoL Champions",
+        "image": "/assets/projects/project6.png",
+        "url": "https://next-league-of-legends-champions.vercel.app/",
+        "description": "A League of Legends champions platform developed with Next.js, featuring champion search and filtering, detailed champion pages with abilities and skins, weekly free champion rotation, and live summoner searches using the Riot Games API.",
+        "technologies": [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS",
+          "Supabase",
+          "PostgreSQL",
+          "Riot Games API",
+          "Data Dragon",
+          "REST APIs"
+        ]
+      },
+      {
+        "title": "Kanban using Next",
+        "image": "/assets/projects/project7.png",
+        "url": "https://next-kanban-crm.vercel.app/",
+        "description": "A CRM system developed with Next.js, focused on organizing and managing tasks through a Kanban board. The project allows users to visualize and track tasks in an organized way through a modern and responsive interface.",
+        "technologies": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "Kanban",
+          "Responsive Design"
+        ]
+      },
+      {
+        "title": "API Control using VITE",
+        "image": "/assets/projects/project8.png",
+        "url": "https://vite-api-control-kappa.vercel.app/",
+        "description": "A web application developed with Vite and React, focused on consuming and managing data through APIs. The project provides a responsive interface for interacting with API resources and demonstrates integration with external services and asynchronous data handling.",
+        "technologies": [
+          "Vite",
+          "React",
+          "TypeScript",
+          "REST APIs",
+          "JavaScript",
+          "Responsive Design"
+        ]
+      },
       {
         "title": "Angular Blog",
         "image": "/assets/projects/project1.png",
