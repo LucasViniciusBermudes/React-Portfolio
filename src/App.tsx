@@ -9,6 +9,7 @@ import NavBar from "./components/NavBar";
 import Projects from "./components/Projects";
 import Technologies from "./components/Technologies";
 import { MouseGlow } from "./components/MouseGlow";
+import { BackToTop } from "./components/BackToTop";
 
 type Theme = "dark" | "light";
 
@@ -52,6 +53,7 @@ const App = () => {
       <main
         className={`portfolio-shell theme-${theme} min-h-screen overflow-x-hidden antialiased`}
       >
+        <BackToTop />
         <MouseGlow />
         <div className="ambient-background" aria-hidden="true">
           <motion.span
