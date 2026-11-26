@@ -1,4 +1,4 @@
-# Lucas Vinicius — Developer Portfolio
+# Lucas Vinicius — Web Developer Portfolio
 
 A modern, responsive portfolio built to showcase my projects, technical skills, and professional experience.
 
