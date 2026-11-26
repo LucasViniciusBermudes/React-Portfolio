@@ -2,12 +2,21 @@
   "hero": {
     "name": "Lucas Vinicius",
     "jobTitle": "Desenvolvedor Front-End",
-    "description": "Sou um desenvolvedor front-end apaixonado por criar interfaces modernas, funcionais e responsivas. Tenho experiência com tecnologias como React, Angular, JavaScript, TypeScript e SCSS, e estou sempre em busca de aprimorar minhas habilidades para oferecer a melhor experiência possível ao usuário. Atualmente, estou ampliando meus conhecimentos para atuar também no desenvolvimento back-end, com o objetivo de me tornar um profissional full stack completo e preparado para enfrentar qualquer desafio no mundo do desenvolvimento web."
+    "description": "Desenvolvedor front-end focado em criar interfaces modernas, responsivas e fáceis de usar, com React, Angular e TypeScript. Hoje estou ampliando meus estudos para o back-end, rumo a full stack.",
+    "eyebrow": "PORTFÓLIO · DESENVOLVIMENTO WEB",
+    "greeting": "Olá, eu sou",
+    "projectsCta": "Ver projetos",
+    "location": "Campinas, São Paulo · Brasil",
+    "focusLabel": "FOCO ATUAL"
   },
   "about": {
     "title1": "Sobre",
     "title2": "Mim",
-    "description": "Sou um desenvolvedor front-end dedicado e curioso, apaixonado por criar interfaces modernas, funcionais e bem estruturadas. Trabalho principalmente com tecnologias como React, Angular, JavaScript, TypeScript e SCSS, sempre buscando entregar experiências de usuário agradáveis e intuitivas. Minha trajetória começou com o desejo de entender como os sites eram feitos e, desde então, venho me aprofundando cada vez mais nesse universo. Atualmente, estou expandindo meus conhecimentos para o back-end, aprendendo tecnologias como Node.js, MongoDB e PostgreSQL para me tornar um profissional mais completo. Gosto de trabalhar em equipe, trocar conhecimento e enfrentar desafios que me ajudem a evoluir. Fora do código, também curto explorar novas ferramentas, aprender coisas novas e manter meus projetos sempre em movimento."
+    "description": "Sou um desenvolvedor front-end dedicado e curioso, apaixonado por criar interfaces modernas, funcionais e bem estruturadas. Trabalho principalmente com tecnologias como React, Angular, JavaScript, TypeScript e SCSS, sempre buscando entregar experiências de usuário agradáveis e intuitivas. Minha trajetória começou com o desejo de entender como os sites eram feitos e, desde então, venho me aprofundando cada vez mais nesse universo. Atualmente, estou expandindo meus conhecimentos para o back-end, aprendendo tecnologias como Node.js, MongoDB e PostgreSQL para me tornar um profissional mais completo. Gosto de trabalhar em equipe, trocar conhecimento e enfrentar desafios que me ajudem a evoluir. Fora do código, também curto explorar novas ferramentas, aprender coisas novas e manter meus projetos sempre em movimento.",
+    "highlights": {
+      "first": "Interfaces e experiências web",
+      "second": "Suporte e solução de problemas"
+    }
   },
   "technologies": {
     "title": "Tecnologias"
@@ -16,7 +25,7 @@
     "title": "Experiência",
     "experience": [
       {
-        "year": "Out 2025 - Presente",
+        "year": "Out 2025 - Out 2026",
         "role": "Analista de Suporte Técnico",
         "company": "LigueLead",
         "description": "Atuo com suporte técnico, automação de processos e otimização da plataforma. Desenvolvi scripts para limpeza de dados e melhoria de performance, aplicações internas utilizando Python e React com apoio de LLMs, além de documentar processos envolvendo APIs e Webhooks. Também acompanho indicadores via Grafana e gerencio chamados e demandas utilizando Bitrix e Jira.",
@@ -28,7 +37,8 @@
           "LLMs",
           "Grafana",
           "Bitrix",
-          "Jira"
+          "Jira",
+          "N8N"
         ]
       },
       {
@@ -64,7 +74,7 @@
     "project": [
       {
         "title": "LoL Champions",
-        "image": "/assets/projects/project6.png",
+        "image": "/assets/projects/project6.webp",
         "url": "https://next-league-of-legends-champions.vercel.app/",
         "description": "Uma plataforma sobre os campeões de League of Legends desenvolvida com Next.js, com funcionalidades de busca e filtragem de campeões, páginas detalhadas com informações sobre habilidades e skins, rotação semanal de campeões gratuitos e busca de invocadores utilizando a API da Riot Games.",
         "technologies": [
@@ -77,11 +87,12 @@
           "Riot Games API",
           "Data Dragon",
           "REST APIs"
-        ]
+        ],
+        "githubUrl": "https://github.com/LucasViniciusBermudes/Next-league-of-legends-champions"
       },
       {
         "title": "Kanban em Next",
-        "image": "/assets/projects/project7.png",
+        "image": "/assets/projects/project7.webp",
         "url": "https://next-kanban-crm.vercel.app/",
         "description": "Um sistema de CRM desenvolvido com Next.js, focado na organização e gerenciamento de demandas em um quadro Kanban. O projeto permite visualizar e acompanhar tarefas de forma organizada, utilizando uma interface moderna e responsiva.",
         "technologies": [
@@ -91,11 +102,12 @@
           "Tailwind CSS",
           "Kanban",
           "Responsive Design"
-        ]
+        ],
+        "githubUrl": "https://github.com/LucasViniciusBermudes/Next-Kanban-CRM"
       },
       {
         "title": "API Control em VITE",
-        "image": "/assets/projects/project8.png",
+        "image": "/assets/projects/project8.webp",
         "url": "https://vite-api-control-kappa.vercel.app/",
         "description": "Uma aplicação web desenvolvida com Vite e React, focada no consumo e gerenciamento de dados por meio de APIs. O projeto apresenta uma interface responsiva para interação com recursos de API e demonstra integração com serviços externos e gerenciamento de dados assíncronos.",
         "technologies": [
@@ -105,11 +117,12 @@
           "REST APIs",
           "JavaScript",
           "Design Responsivo"
-        ]
+        ],
+        "githubUrl": "https://github.com/LucasViniciusBermudes/Vite-API-Control"
       },
       {
         "title": "Blog em Angular",
-        "image": "/assets/projects/project1.png",
+        "image": "/assets/projects/project1.webp",
         "url": "https://angular-blog-olive-five.vercel.app/",
         "description": "Uma plataforma de blog desenvolvida em Angular 16, com funcionalidades para criar, editar e excluir posts, além de gerenciamento básico de usuários.",
         "technologies": [
@@ -119,18 +132,20 @@
           "Angular Router",
           "Services",
           "HTTP Client"
-        ]
+        ],
+        "githubUrl": "https://github.com/LucasViniciusBermudes/Angular-Blog.git"
       },
       {
         "title": "Galeria em React",
-        "image": "/assets/projects/project2.png",
+        "image": "/assets/projects/project2.webp",
         "url": "https://react-gallery-puce.vercel.app/",
         "description": "Galeria de imagens desenvolvida em React que consome a Neko API para exibir imagens temáticas de forma dinâmica, com funcionalidades de busca e atualização automática.",
-        "technologies": ["React", "TypeScript", "Vite", "Neko API"]
+        "technologies": ["React", "TypeScript", "Vite", "Neko API"],
+        "githubUrl": "https://github.com/LucasViniciusBermudes/React-Gallery.git"
       },
       {
         "title": "Gerenciador Financeiro em React",
-        "image": "/assets/projects/project3.png",
+        "image": "/assets/projects/project3.webp",
         "url": "https://react-finance-manager.vercel.app/",
         "description": "Aplicação de gerenciamento financeiro pessoal desenvolvida com React e Vite, utilizando JavaScript e CSS para estilização. Permite adicionar, editar e excluir transações financeiras, além de calcular saldos automaticamente.",
         "technologies": [
@@ -140,28 +155,53 @@
           "CSS",
           "React Hooks",
           "JSON Server"
-        ]
+        ],
+        "githubUrl": "https://github.com/LucasViniciusBermudes/React-Finance-Manager.git"
       },
       {
         "title": "Lista de Tarefas React",
-        "image": "/assets/projects/project4.png",
+        "image": "/assets/projects/project4.webp",
         "url": "https://react-to-do-list-jade-seven.vercel.app/",
         "description": "Aplicação de lista de tarefas desenvolvida com React e JavaScript, permitindo adicionar, marcar como concluída e remover tarefas, com interface simples e funcional.",
-        "technologies": ["React", "JavaScript", "CSS", "Hooks"]
+        "technologies": ["React", "JavaScript", "CSS", "Hooks"],
+        "githubUrl": "https://github.com/LucasViniciusBermudes/React-To-Do-List.git"
       },
       {
         "title": "Landing Page Petshop em React",
-        "image": "/assets/projects/project5.png",
+        "image": "/assets/projects/project5.webp",
         "url": "https://react-petshop-landing-page.vercel.app/",
         "description": "Uma landing page moderna e responsiva para um petshop, desenvolvida com React, TypeScript e Next.js. O layout destaca os serviços oferecidos, conta com animações suaves utilizando AOS e um design limpo com TailwindCSS.",
-        "technologies": ["React", "TypeScript", "TailwindCSS", "Next.js", "AOS"]
+        "technologies": [
+          "React",
+          "TypeScript",
+          "TailwindCSS",
+          "Next.js",
+          "AOS"
+        ],
+        "githubUrl": "https://github.com/LucasViniciusBermudes/React-Petshop-LandingPage.git"
       }
-    ]
+    ],
+    "showMore": "Ver mais projetos",
+    "showLess": "Ver menos",
+    "openProject": "Abrir projeto",
+    "liveDemo": "Ver aplicação",
+    "sourceCode": "Código-fonte"
   },
   "contacts": {
     "contact": "Entrar em Contato",
     "cv": "Baixar CV",
     "location": "Campinas - São Paulo",
-    "email": "lucasviniciusbermudes@gmail.com"
+    "email": "lucasviniciusbermudes@gmail.com",
+    "availability": "Aberto a oportunidades como desenvolvedor front-end.",
+    "eyebrow": "VAMOS CONVERSAR",
+    "emailCta": "Enviar uma mensagem",
+    "emailSubject": "Contato pelo portfólio",
+    "emailBody": "Olá, Lucas!\n\nEstou entrando em contato após visitar seu portfólio.\n\nObrigado!"
+  },
+  "navigation": {
+    "language": "Selecionar idioma"
+  },
+  "footer": {
+    "madeWith": "Feito com cuidado e código."
   }
 }

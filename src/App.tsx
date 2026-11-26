@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+import { MotionConfig, motion } from "motion/react";
+import { useTranslation } from "react-i18next";
 import About from "./components/About";
 import Contact from "./components/Contact";
 import Experience from "./components/Experience";
@@ -5,23 +8,90 @@ import Hero from "./components/Hero";
 import NavBar from "./components/NavBar";
 import Projects from "./components/Projects";
 import Technologies from "./components/Technologies";
+import { MouseGlow } from "./components/MouseGlow";
+
+type Theme = "dark" | "light";
 
 const App = () => {
+  const { i18n } = useTranslation();
+  const [theme, setTheme] = useState<Theme>(() => {
+    try {
+      return localStorage.getItem("portfolio-theme") === "light"
+        ? "light"
+        : "dark";
+    } catch {
+      return "dark";
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+
+    try {
+      localStorage.setItem("portfolio-theme", theme);
+    } catch {
+      // A preferência continua funcionando mesmo sem localStorage.
+    }
+  }, [theme]);
+  useEffect(() => {
+    window.history.scrollRestoration = "manual";
+
+    // Remove o fragmento da URL
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + window.location.search,
+    );
+
+    // Volta para o topo
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
-    <div className="overflow-x-hidden text-neutral-300 antialiased selection:bg-cyan-300 selection:text-cyan-900">
-      <div className="fixed top-0 -z-10 h-full w-full">
-        <div className="absolute inset-0 -z-10 h-full w-full items-center px-5 py-24 [background:radial-gradient(125%_125%_at_50%_10%,#000_40%,#63e_100%)]"></div>
-      </div>
-      <div className="container mx-auto px-8">
-        <NavBar />
-        <Hero />
-        <About />
-        <Technologies />
-        <Experience />
-        <Projects />
-        <Contact />
-      </div>
-    </div>
+    <MotionConfig reducedMotion="user">
+      <main
+        className={`portfolio-shell theme-${theme} min-h-screen overflow-x-hidden antialiased`}
+      >
+        <MouseGlow />
+        <div className="ambient-background" aria-hidden="true">
+          <motion.span
+            className="ambient-orb ambient-orb-one"
+            animate={{
+              x: [0, 28, -12, 0],
+              y: [0, -24, 12, 0],
+              scale: [1, 1.08, 0.96, 1],
+            }}
+            transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.span
+            className="ambient-orb ambient-orb-two"
+            animate={{ x: [0, -24, 16, 0], y: [0, 18, -20, 0] }}
+            transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <div className="ambient-grid" />
+        </div>
+        <motion.div
+          key={i18n.resolvedLanguage}
+          initial={{ opacity: 0.82 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.28 }}
+          className="portfolio-container relative z-10 mx-auto max-w-6xl px-6 md:px-8"
+        >
+          <NavBar
+            theme={theme}
+            onToggleTheme={() =>
+              setTheme((current) => (current === "dark" ? "light" : "dark"))
+            }
+          />
+          <Hero />
+          <About />
+          <Technologies />
+          <Experience />
+          <Projects />
+          <Contact />
+        </motion.div>
+      </main>
+    </MotionConfig>
   );
 };
 

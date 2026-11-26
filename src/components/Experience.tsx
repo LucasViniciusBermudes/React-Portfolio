@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { motion } from "motion/react";
+import { FiBriefcase } from "react-icons/fi";
 
-type Experience = {
+type ExperienceItem = {
   year: string;
   role: string;
   company: string;
@@ -11,60 +12,28 @@ type Experience = {
 
 const Experience = () => {
   const { t } = useTranslation();
-  const experiences = t("experiences.experience", {
-    returnObjects: true,
-  }) as Experience[];
+  const experiences = t("experiences.experience", { returnObjects: true }) as ExperienceItem[];
 
   return (
-    <div className="border-b border-neutral-900 pb-4">
-      <motion.h1
-        whileInView={{ opacity: 1, y: 0 }}
-        initial={{ opacity: 0, y: -100 }}
-        transition={{ duration: 0.5 }}
-        className="my-20 text-center text-4xl pointer-events-none select-none"
-      >
-        {t("experiences.title")}
-      </motion.h1>
-      <div>
-        {experiences.map((experiences, index) => (
-          <div key={index} className="mb-8 flex flex-wrap lg:justify-center">
-            <motion.div
-              whileInView={{ opacity: 1, x: 0 }}
-              initial={{ opacity: 0, x: -100 }}
-              transition={{ duration: 1 }}
-              className="w-full lg:w-1/4 select-none"
-            >
-              <p className="mb-2 text-sm text-neutral-400">
-                {experiences.year}
-              </p>
-            </motion.div>
-
-            <motion.div
-              whileInView={{ opacity: 1, x: 0 }}
-              initial={{ opacity: 0, x: 100 }}
-              transition={{ duration: 1 }}
-              className="w-full max-w-xl lg:w-3/4 select-none"
-            >
-              <h6 className="mb-2 font-semibold">
-                {experiences.role} -{" "}
-                <span className="text-sm text-purple-100">
-                  {experiences.company}
-                </span>
-              </h6>
-              <p className="mb-4 text-neutral-400">{experiences.description}</p>
-              {experiences.technologies.map((tech, index) => (
-                <span
-                  key={index}
-                  className="mr-2 mt-4 rounded bg-neutral-900 px-2 py-1 text-sm font-medium text-purple-800 hover:text-purple-400 transition-colors duration-200"
-                >
-                  {tech}
-                </span>
-              ))}
-            </motion.div>
-          </div>
+    <section id="experience" className="section-shell">
+      <motion.h2 initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .6 }} className="section-heading">{t("experiences.title")}</motion.h2>
+      <div className="relative mx-auto max-w-4xl space-y-4 before:absolute before:bottom-8 before:left-[19px] before:top-8 before:w-px before:bg-violet-400/25 md:before:left-[23px]">
+        {experiences.map((experience, index) => (
+          <motion.article key={`${experience.company}-${experience.year}`} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .55, delay: index * .08 }} className="experience-card relative ml-10 md:ml-12">
+            <span className="absolute -left-[51px] top-6 flex h-10 w-10 items-center justify-center rounded-full border border-violet-400/30 bg-[var(--surface-strong)] text-violet-300 md:-left-[59px]">
+              <FiBriefcase />
+            </span>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-semibold uppercase tracking-[.13em] text-violet-400">{experience.year}</p>
+              <span className="text-xs text-[var(--muted)]">{experience.company}</span>
+            </div>
+            <h3 className="text-xl font-semibold text-[var(--text)]">{experience.role}</h3>
+            <p className="body-copy mt-3 text-sm">{experience.description}</p>
+            <div className="mt-3">{experience.technologies.map((technology) => <span key={technology} className="tech-tag">{technology}</span>)}</div>
+          </motion.article>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

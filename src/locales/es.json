@@ -1,0 +1,206 @@
+{
+  "hero": {
+    "name": "Lucas Vinicius",
+    "eyebrow": "PORTAFOLIO · DESARROLLO WEB",
+    "greeting": "Hola, soy",
+    "jobTitle": "Desarrollador Front-End",
+    "description": "Desarrollador front-end enfocado en crear interfaces modernas, adaptables y fáciles de usar con React, Angular y TypeScript. Actualmente estoy ampliando mis conocimientos de back-end para avanzar hacia el desarrollo full stack.",
+    "projectsCta": "Ver proyectos",
+    "location": "Campinas, São Paulo · Brasil",
+    "focusLabel": "ENFOQUE ACTUAL"
+  },
+  "about": {
+    "title1": "Sobre",
+    "title2": "mí",
+    "description": "Soy un desarrollador front-end dedicado y curioso, apasionado por crear interfaces modernas, funcionales y bien estructuradas. Trabajo principalmente con tecnologías como React, Angular, JavaScript, TypeScript y SCSS, siempre buscando ofrecer experiencias de usuario agradables e intuitivas. Mi trayectoria comenzó con el deseo de entender cómo se construían los sitios web y, desde entonces, he profundizado cada vez más en este mundo. Actualmente estoy ampliando mis conocimientos hacia el back-end y aprendiendo tecnologías como Node.js, MongoDB y PostgreSQL para convertirme en un profesional más completo. Me gusta trabajar en equipo, compartir conocimientos y afrontar desafíos que me ayuden a crecer. Fuera del código, también disfruto explorar nuevas herramientas, aprender y mantener mis proyectos en constante evolución.",
+    "highlights": {
+      "first": "Interfaces y experiencias web",
+      "second": "Soporte de TI y resolución de problemas"
+    }
+  },
+  "technologies": {
+    "title": "Tecnologías"
+  },
+  "experiences": {
+    "title": "Experiencia",
+    "experience": [
+      {
+        "year": "Oct 2025 - Oct 2026",
+        "role": "Analista de Soporte Técnico",
+        "company": "LigueLead",
+        "description": "Trabajo con soporte técnico, automatización de procesos y optimización de la plataforma. Desarrollé scripts para limpiar datos y mejorar el rendimiento, además de aplicaciones internas con Python y React, con apoyo de herramientas LLM. También documento procesos relacionados con APIs y Webhooks, superviso indicadores en tiempo real mediante Grafana y gestiono solicitudes y tickets con Bitrix y Jira.",
+        "technologies": [
+          "Python",
+          "React",
+          "APIs",
+          "Webhooks",
+          "LLMs",
+          "Grafana",
+          "Bitrix",
+          "Jira"
+        ]
+      },
+      {
+        "year": "Nov 2024 - Mar 2025",
+        "role": "Técnico de TI",
+        "company": "Suntec Laser Technology",
+        "description": "Brindé soporte técnico y mantenimiento a servidores y máquinas de grabado láser. Realicé trabajo en campo y soporte remoto, y colaboré con equipos multidisciplinarios, incluida la comunicación con profesionales de otros países.",
+        "technologies": [
+          "EzCad",
+          "Hans Laser",
+          "Windows Server",
+          "Mantenimiento de hardware"
+        ]
+      },
+      {
+        "year": "Jul 2024 - Sep 2024",
+        "role": "Analista de Soporte de TI",
+        "company": "Inova Sistemas",
+        "description": "Me encargué de resolver problemas técnicos, realizar mantenimiento de hardware y software y brindar soporte con consultas SQL. Trabajé en equipo con foco en la mejora continua y la optimización de procesos.",
+        "technologies": ["SQL", "Hardware", "Software", "TI", "Automatización"]
+      },
+      {
+        "year": "May 2024 - Jun 2024",
+        "role": "Desarrollador Web",
+        "company": "X Software House",
+        "description": "Desarrollé una plataforma de comercio electrónico con Bubble.io, enfocada en la adaptabilidad, la experiencia e interfaz de usuario (UX/UI) y la automatización de procesos. Implementé funciones como registro de productos, control de inventario, carrito de compras e integración de pagos.",
+        "technologies": ["Bubble.io", "UX/UI", "No-code", "Diseño adaptable"]
+      }
+    ]
+  },
+  "projects": {
+    "title": "Proyectos",
+    "project": [
+      {
+        "title": "LoL Champions",
+        "image": "/assets/projects/project6.webp",
+        "url": "https://next-league-of-legends-champions.vercel.app/",
+        "description": "Plataforma sobre los campeones de League of Legends desarrollada con Next.js. Incluye búsqueda y filtros de campeones, páginas detalladas con habilidades y aspectos, rotación semanal de campeones gratuitos y búsqueda de invocadores mediante la API de Riot Games.",
+        "technologies": [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS",
+          "Supabase",
+          "PostgreSQL",
+          "Riot Games API",
+          "Data Dragon",
+          "REST APIs"
+        ],
+        "githubUrl": "https://github.com/LucasViniciusBermudes/Next-league-of-legends-champions"
+      },
+      {
+        "title": "Kanban con Next.js",
+        "image": "/assets/projects/project7.webp",
+        "url": "https://next-kanban-crm.vercel.app/",
+        "description": "Sistema CRM desarrollado con Next.js, enfocado en organizar y gestionar tareas mediante un tablero Kanban. Permite visualizar y seguir las actividades de forma ordenada a través de una interfaz moderna y adaptable.",
+        "technologies": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "Kanban",
+          "Diseño adaptable"
+        ],
+        "githubUrl": "https://github.com/LucasViniciusBermudes/Next-Kanban-CRM"
+      },
+      {
+        "title": "API Control con Vite",
+        "image": "/assets/projects/project8.webp",
+        "url": "https://vite-api-control-kappa.vercel.app/",
+        "description": "Aplicación web desarrollada con Vite y React, enfocada en consumir y gestionar datos mediante APIs. Ofrece una interfaz adaptable para interactuar con recursos de API y demuestra integración con servicios externos y gestión asíncrona de datos.",
+        "technologies": [
+          "Vite",
+          "React",
+          "TypeScript",
+          "REST APIs",
+          "JavaScript",
+          "Diseño adaptable"
+        ],
+        "githubUrl": "https://github.com/LucasViniciusBermudes/Vite-API-Control"
+      },
+      {
+        "title": "Blog en Angular",
+        "image": "/assets/projects/project1.webp",
+        "url": "https://angular-blog-olive-five.vercel.app/",
+        "description": "Plataforma de blog desarrollada con Angular 16, con funciones para crear, editar y eliminar publicaciones, además de una gestión básica de usuarios.",
+        "technologies": [
+          "Angular 16",
+          "TypeScript",
+          "RxJS",
+          "Angular Router",
+          "Services",
+          "HTTP Client"
+        ],
+        "githubUrl": "https://github.com/LucasViniciusBermudes/Angular-Blog.git"
+      },
+      {
+        "title": "Galería en React",
+        "image": "/assets/projects/project2.webp",
+        "url": "https://react-gallery-puce.vercel.app/",
+        "description": "Galería de imágenes desarrollada con React que consume la API Neko para mostrar imágenes temáticas de forma dinámica, con funciones de búsqueda y actualización automática.",
+        "technologies": ["React", "TypeScript", "Vite", "Neko API"],
+        "githubUrl": "https://github.com/LucasViniciusBermudes/React-Gallery.git"
+      },
+      {
+        "title": "Gestor financiero en React",
+        "image": "/assets/projects/project3.webp",
+        "url": "https://react-finance-manager.vercel.app/",
+        "description": "Aplicación de gestión de finanzas personales desarrollada con React y Vite, utilizando JavaScript y CSS. Permite agregar, editar y eliminar transacciones, además de calcular los saldos automáticamente.",
+        "technologies": [
+          "React",
+          "JavaScript",
+          "Vite",
+          "CSS",
+          "React Hooks",
+          "JSON Server"
+        ],
+        "githubUrl": "https://github.com/LucasViniciusBermudes/React-Finance-Manager.git"
+      },
+      {
+        "title": "Lista de tareas en React",
+        "image": "/assets/projects/project4.webp",
+        "url": "https://react-to-do-list-jade-seven.vercel.app/",
+        "description": "Aplicación de lista de tareas desarrollada con React y JavaScript que permite agregar tareas, marcarlas como completadas y eliminarlas mediante una interfaz sencilla y funcional.",
+        "technologies": ["React", "JavaScript", "CSS", "Hooks"],
+        "githubUrl": "https://github.com/LucasViniciusBermudes/React-To-Do-List.git"
+      },
+      {
+        "title": "Landing page de pet shop en React",
+        "image": "/assets/projects/project5.webp",
+        "url": "https://react-petshop-landing-page.vercel.app/",
+        "description": "Landing page moderna y adaptable para una tienda de mascotas, desarrollada con React, TypeScript y Next.js. El diseño destaca los servicios ofrecidos, incorpora animaciones suaves con AOS y utiliza una interfaz limpia con Tailwind CSS.",
+        "technologies": [
+          "React",
+          "TypeScript",
+          "TailwindCSS",
+          "Next.js",
+          "AOS"
+        ],
+        "githubUrl": "https://github.com/LucasViniciusBermudes/React-Petshop-LandingPage.git"
+      }
+    ],
+    "showMore": "Ver más proyectos",
+    "showLess": "Ver menos proyectos",
+    "openProject": "Abrir proyecto",
+    "liveDemo": "Ver demo",
+    "sourceCode": "Código fuente"
+  },
+  "contacts": {
+    "contact": "Ponte en contacto",
+    "cv": "Descargar CV",
+    "location": "Campinas - São Paulo, Brasil",
+    "email": "lucasviniciusbermudes@gmail.com",
+    "availability": "Abierto a oportunidades como desarrollador front-end.",
+    "eyebrow": "HABLEMOS",
+    "emailCta": "Enviar un mensaje",
+    "emailSubject": "Contacto desde el portafolio",
+    "emailBody": "¡Hola, Lucas!\n\nMe pongo en contacto después de visitar tu portafolio.\n\n¡Gracias!"
+  },
+  "navigation": {
+    "language": "Seleccionar idioma"
+  },
+  "footer": {
+    "madeWith": "Hecho con dedicación y código."
+  }
+}

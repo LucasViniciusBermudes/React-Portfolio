@@ -1,114 +1,115 @@
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import logo from "../assets/LucasViniciusLogo.png";
-import { FaLinkedin } from "react-icons/fa";
-import { FaGithub } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { GoGlobe } from "react-icons/go";
+import { FiChevronDown, FiMoon, FiSun } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
-import { GiBrazilFlag } from "react-icons/gi";
-import { LiaFlagUsaSolid } from "react-icons/lia";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { IoMdDownload } from "react-icons/io";
 
-const NavBar = () => {
-  const { i18n } = useTranslation();
+type NavBarProps = {
+  theme: "dark" | "light";
+  onToggleTheme: () => void;
+};
+
+const languages = [
+  { code: "pt", label: "Português", short: "PT", flag: "🇧🇷" },
+  { code: "es", label: "Español", short: "ES", flag: "🇪🇸" },
+  { code: "en", label: "English", short: "EN", flag: "🇺🇸" },
+];
+
+const NavBar = ({ theme, onToggleTheme }: NavBarProps) => {
+  const { i18n, t } = useTranslation();
   const [showLangDropdown, setShowLangDropdown] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-
-  const { t } = useTranslation();
+  const activeLanguage = languages.find((language) => language.code === i18n.resolvedLanguage?.slice(0, 2)) ?? languages[0];
 
   useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
+    const handlePointerDown = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setShowLangDropdown(false);
       }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setShowLangDropdown(false);
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 
   const changeLanguage = (lang: string) => {
-    i18n.changeLanguage(lang);
+    void i18n.changeLanguage(lang);
     setShowLangDropdown(false);
   };
 
   return (
-    <nav className="mb-5  md:mb-20 flex items-center justify-between py-6">
-      <div className="flex flex-shrink-0 items-center">
-        <img
-          className="mx-2 w-10 pointer-events-none select-none"
-          src={logo}
-          alt="logo"
-        />
-      </div>
-      <div className="m-8 flex items-center justify-center gap-4 text-2xl relative">
-        <a
-          href="https://linkedin.com/in/lucas-vinicius-bermudes"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="transition-transform duration-200 hover:scale-110 hover:text-blue-500"
-        >
-          <FaLinkedin />
-        </a>
-        <a
-          href="https://github.com/LucasViniciusBermudes"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="transition-transform duration-200 hover:scale-110 hover:text-gray-300"
-        >
-          <FaGithub />
-        </a>
-        <div className="relative group">
-          <a
-            href="/assets/CV_LucasVinicius.pdf"
-            download
-            rel="noopener noreferrer"
-            className="transition-transform duration-200 hover:scale-110 hover:text-blue-500"
+    <motion.nav
+      initial={{ opacity: 0, y: -16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      className="site-nav mb-8 flex items-center justify-between py-6 md:mb-16"
+    >
+      <a href="#top" className="flex items-center gap-3" aria-label="Lucas Vinicius - início">
+        <img className="h-10 w-10 select-none object-contain" src={logo} alt="Lucas Vinicius" />
+        <span className="hidden text-sm font-semibold tracking-wide sm:inline">LUCAS<span className="accent-text">.</span></span>
+      </a>
+
+      <div className="flex items-center gap-3 sm:gap-5">
+        <a href="https://linkedin.com/in/lucas-vinicius-bermudes" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="nav-icon"><FaLinkedin /></a>
+        <a href="https://github.com/LucasViniciusBermudes" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="nav-icon"><FaGithub /></a>
+        <a href="/assets/CV_LucasVinicius.pdf" download aria-label={t("contacts.cv")} title={t("contacts.cv")} className="nav-icon"><IoMdDownload /></a>
+
+        <button type="button" onClick={onToggleTheme} aria-label={theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"} title={theme === "dark" ? "Light mode" : "Dark mode"} className="nav-icon theme-toggle">
+          {theme === "dark" ? <FiSun /> : <FiMoon />}
+        </button>
+
+        <div ref={dropdownRef} className="relative">
+          <button
+            type="button"
+            aria-label={t("navigation.language")}
+            aria-haspopup="menu"
+            aria-expanded={showLangDropdown}
+            onClick={() => setShowLangDropdown((current) => !current)}
+            className={`language-trigger ${showLangDropdown ? "is-open" : ""}`}
           >
-            <IoMdDownload />
-          </a>
-          <span className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-neutral-800 px-2 py-1 text-sm text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            {t("contacts.cv")}
-          </span>
-        </div>
-        <div ref={dropdownRef} className="relative ml-4">
-          <GoGlobe
-            className="transition-transform duration-200 hover:scale-110 hover:text-green-500 cursor-pointer"
-            onClick={() => setShowLangDropdown((prev) => !prev)}
-          />
+            <GoGlobe className="text-base" />
+            <span>{activeLanguage.flag} {activeLanguage.short}</span>
+            <FiChevronDown className={`transition-transform duration-200 ${showLangDropdown ? "rotate-180" : ""}`} />
+          </button>
           <AnimatePresence>
             {showLangDropdown && (
               <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.2 }}
-                className="absolute right-0 mt-2 w-30 rounded border border-gray-400 bg-white shadow-lg z-50"
+                role="menu"
+                initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
+                className="language-menu absolute right-0 z-50 mt-3 w-48 overflow-hidden rounded-xl p-1.5 shadow-2xl"
               >
-                <button
-                  onClick={() => changeLanguage("pt")}
-                  className="flex items-center gap-2 w-full px-4 py-2 text-left hover:bg-gray-100 cursor-pointer"
-                >
-                  <GiBrazilFlag />
-                  PT
-                </button>
-                <button
-                  onClick={() => changeLanguage("en")}
-                  className="flex items-center gap-2 w-full px-4 py-2 text-left hover:bg-gray-100 cursor-pointer"
-                >
-                  <LiaFlagUsaSolid />
-                  ENG
-                </button>
+                {languages.map((language) => (
+                  <button
+                    key={language.code}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={activeLanguage.code === language.code}
+                    onClick={() => changeLanguage(language.code)}
+                    className={`language-option ${activeLanguage.code === language.code ? "is-active" : ""}`}
+                  >
+                    <span className="text-lg">{language.flag}</span>
+                    <span className="flex-1 text-left">{language.label}</span>
+                    <span className="text-xs opacity-60">{language.short}</span>
+                  </button>
+                ))}
               </motion.div>
             )}
           </AnimatePresence>
         </div>
       </div>
-    </nav>
+    </motion.nav>
   );
 };
 

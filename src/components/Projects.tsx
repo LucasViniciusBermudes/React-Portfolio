@@ -1,86 +1,141 @@
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { FiArrowUpRight, FiGithub } from "react-icons/fi";
+
+const VISIBLE_PROJECTS = 6;
+
+type Project = {
+  url?: string;
+  githubUrl?: string;
+  title: string;
+  image: string;
+  description: string;
+  technologies: string[];
+};
 
 const Projects = () => {
   const { t } = useTranslation();
-
-  const projects = t("projects.project", {
-    returnObjects: true,
-  }) as Array<{
-    url: string | undefined;
-    title: string;
-    image: string;
-    description: string;
-    technologies: string[];
-  }>;
+  const [showAll, setShowAll] = useState(false);
+  const projects = t("projects.project", { returnObjects: true }) as Project[];
+  const visibleProjects = showAll ? projects : projects.slice(0, VISIBLE_PROJECTS);
 
   return (
-    <div className="border-b border-neutral-900 pb-4">
-      <motion.h1
+    <section id="projects" className="section-shell">
+      <motion.h2
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        initial={{ opacity: 0, y: -100 }}
-        transition={{ duration: 0.5 }}
-        className="my-20 text-center text-4xl select-none"
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="section-heading"
       >
         {t("projects.title")}
-      </motion.h1>
-      <div>
-        {projects.map((project, index) => (
-          <div key={index} className="mb-8 flex flex-wrap lg:justify-center">
-            <motion.div
-              whileInView={{ opacity: 1, x: 0 }}
-              initial={{ opacity: 0, x: -100 }}
-              transition={{ duration: 1 }}
-              className="w-full lg:w-1/4 select-none"
+      </motion.h2>
+
+      <motion.div layout className="grid gap-5 md:grid-cols-2">
+        <AnimatePresence mode="popLayout">
+          {visibleProjects.map((project, index) => (
+            <motion.article
+              key={project.title}
+              layout
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 12 }}
+              transition={{
+                duration: 0.45,
+                delay: index < VISIBLE_PROJECTS ? index * 0.045 : 0,
+              }}
+              whileHover={{ y: -5 }}
+              className="project-card flex flex-col"
             >
               <a
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block overflow-hidden rounded"
+                className="project-image-wrap relative mb-5 block"
+                aria-label={`${t("projects.openProject")}: ${project.title}`}
               >
                 <img
                   src={project.image}
-                  width={250}
-                  height={250}
                   alt={project.title}
-                  className="mb-6 rounded object-cover transition-transform duration-300 ease-in-out hover:scale-105 hover:opacity-90"
+                  loading="lazy"
                   draggable={false}
                 />
-              </a>
-            </motion.div>
-            <motion.div
-              whileInView={{ opacity: 1, x: 0 }}
-              initial={{ opacity: 0, x: 100 }}
-              transition={{ duration: 1 }}
-              className="w-full max-w-xl lg:w-3/4"
-            >
-              <h6 className="mb-2 font-semibold select-none">
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-purple-100 hover:text-purple-400 hover:underline transition-colors duration-200"
-                >
-                  {project.title}
-                </a>
-              </h6>
-              <p className="mb-4 text-neutral-400 select-none">
-                {project.description}
-              </p>
-              {project.technologies.map((tech, index) => (
-                <span
-                  key={index}
-                  className="mr-2 mt-4 rounded bg-neutral-900 px-2 py-1 text-sm font-medium text-purple-800 hover:text-purple-400 transition-colors duration-200 select-none"
-                >
-                  {tech}
+                <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white backdrop-blur">
+                  <FiArrowUpRight />
                 </span>
-              ))}
-            </motion.div>
-          </div>
-        ))}
-      </div>
-    </div>
+              </a>
+
+              <div className="flex flex-1 flex-col">
+                <h3 className="text-lg font-semibold text-[var(--text)]">
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-violet-400"
+                  >
+                    {project.title}
+                  </a>
+                </h3>
+
+                <p className="body-copy mt-2 flex-1 text-sm">
+                  {project.description}
+                </p>
+
+                <div className="mt-4">
+                  {project.technologies.map((technology) => (
+                    <span key={technology} className="tech-tag">
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="project-actions mt-5">
+                  {project.url && (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link project-link-primary"
+                    >
+                      <FiArrowUpRight aria-hidden="true" />
+                      <span>{t("projects.liveDemo")}</span>
+                    </a>
+                  )}
+
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link project-link-secondary"
+                    >
+                      <FiGithub aria-hidden="true" />
+                      <span>{t("projects.sourceCode")}</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </AnimatePresence>
+      </motion.div>
+
+      {projects.length > VISIBLE_PROJECTS && (
+        <div className="mt-9 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowAll((current) => !current)}
+            aria-expanded={showAll}
+            className="secondary-button cursor-pointer"
+          >
+            {showAll ? t("projects.showLess") : t("projects.showMore")}
+          </button>
+        </div>
+      )}
+    </section>
   );
 };
 

@@ -1,51 +1,35 @@
 import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FiArrowUpRight, FiMail, FiMapPin } from "react-icons/fi";
 
 const Contact = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const subject = encodeURIComponent(t("contacts.emailSubject"));
+  const body = encodeURIComponent(t("contacts.emailBody"));
 
   return (
-    <div className="border-b border-neutral-900 pb-20">
-      <motion.h1
-        whileInView={{ opacity: 1, y: 0 }}
-        initial={{ opacity: 0, y: -100 }}
-        transition={{ duration: 0.5 }}
-        className="my-10 text-center text-4xl pointer-events-none select-none"
-      >
-        {t("contacts.contact")}
-      </motion.h1>
-      <div className="flex flex-col items-center gap-4 tracking-tighter">
-        <motion.p
-          whileInView={{ opacity: 1, x: 0 }}
-          initial={{ opacity: 0, x: -100 }}
-          transition={{ duration: 1 }}
-          className="pointer-events-none select-none"
-        >
-          {t("contacts.location")}
-        </motion.p>
-
-        <motion.a
-          href="/assets/CV_LucasVinicius.pdf"
-          download
-          whileInView={{ opacity: 1, x: 0 }}
-          initial={{ opacity: 0, x: 100 }}
-          transition={{ duration: 1 }}
-          className="text-purple-200 hover:text-purple-400 transition-colors duration-300 hover:underline"
-        >
-          {t("contacts.cv")}
-        </motion.a>
-
-        <motion.a
-          href={`mailto:lucasviniciusbermudes@gmail.com?subject=Contato pelo portfólio&body=Olá Lucas,%0D%0A%0D%0AEstou entrando em contato após visitar seu portfólio.%0D%0A%0D%0AObrigado!`}
-          whileInView={{ opacity: 1, x: 0 }}
-          initial={{ opacity: 0, x: -100 }}
-          transition={{ duration: 1 }}
-          className="text-purple-200 hover:text-purple-400 transition-colors duration-300 hover:underline"
-        >
-          {t("contacts.email")}
-        </motion.a>
-      </div>
-    </div>
+    <section id="contact" className="section-shell border-b-0 pb-24">
+      <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .65 }} className="surface-card relative mx-auto mt-20 max-w-4xl overflow-hidden px-6 py-12 text-center sm:px-12">
+        <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-violet-600/15 blur-3xl" />
+        <p className="relative text-xs font-semibold uppercase tracking-[.22em] text-violet-400">{t("contacts.eyebrow")}</p>
+        <h2 className="relative mt-4 text-3xl font-semibold text-[var(--text)] sm:text-4xl">{t("contacts.contact")}</h2>
+        <p className="body-copy relative mx-auto mt-4 max-w-xl">{t("contacts.availability")}</p>
+        <div className="relative mt-8 flex flex-wrap justify-center gap-3">
+          <a href={`mailto:lucasviniciusbermudes@gmail.com?subject=${subject}&body=${body}`} className="primary-button"><FiMail /> {t("contacts.emailCta")} <FiArrowUpRight /></a>
+          <a href="/assets/CV_LucasVinicius.pdf" download className="secondary-button">{t("contacts.cv")}</a>
+        </div>
+        <div className="relative mt-8 flex flex-wrap items-center justify-center gap-5 text-sm text-[var(--muted)]">
+          <span className="inline-flex items-center gap-2"><FiMapPin className="text-violet-400" /> {t("contacts.location")}</span>
+          <span>{t("contacts.email")}</span>
+        </div>
+        <div className="relative mt-7 flex justify-center gap-5 text-2xl">
+          <a href="https://linkedin.com/in/lucas-vinicius-bermudes" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="nav-icon"><FaLinkedin /></a>
+          <a href="https://github.com/LucasViniciusBermudes" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="nav-icon"><FaGithub /></a>
+        </div>
+      </motion.div>
+      <p className="mt-8 text-center text-xs text-[var(--muted)]">© {new Date().getFullYear()} Lucas Vinicius · {t("footer.madeWith", { lng: i18n.language })}</p>
+    </section>
   );
 };
 
