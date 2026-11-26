@@ -1,47 +1,106 @@
-# Portfólio - React + TypeScript
+# Lucas Vinicius — Developer Portfolio
 
-Portfólio profissional de Lucas Vinicius, em produção em
-https://react-portfolio-lake-seven.vercel.app/
+A modern, responsive portfolio built to showcase my projects, technical skills, and professional experience.
 
-## 🌍 Sobre o Projeto
+🌐 **Live Demo:** [react-portfolio-lake-seven.vercel.app](https://react-portfolio-lake-seven.vercel.app/)
 
-Portfólio desenvolvido com:
+💻 **Repository:** [GitHub](https://github.com/LucasViniciusBermudes/React-Portfolio)
 
-- **React 19** + **TypeScript** + **Vite**
-- **Tailwind CSS 4** para estilização
-- **Internacionalização (i18n)** em PT/EN com i18next
-- **Motion** para animações e **React Icons** para ícones
-- **Lottie** para a animação da seção Sobre
+---
 
-**Destaques:**
+## ✨ Overview
 
-✅ Código tipado e organizado em componentes
-✅ Troca de idioma PT/EN em tempo real
-✅ Fácil extensão: projetos e experiências vêm dos arquivos de tradução
+This portfolio was designed to present my development journey, highlight projects I've built, and provide an easy way to explore my technical background and get in touch.
 
-## 🛠 Stack Tecnológica
+The application focuses on a clean interface, smooth interactions, responsive layouts, and an accessible user experience.
 
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![i18next](https://img.shields.io/badge/i18next-26A69A?style=for-the-badge&logo=i18next)
+## 🚀 Features
 
-## ⚡ Funcionalidades
+- **Multilingual support:** Portuguese, English, and Spanish.
+- **Responsive design:** optimized for mobile, tablet, and desktop.
+- **Dark and light themes:** switch between different visual experiences.
+- **Smooth animations:** interactive transitions and motion effects.
+- **Mouse-following glow:** subtle lighting effect that follows cursor movement.
+- **Animated profile section:** rotating orbit effect around the profile image.
+- **Back-to-top button:** floating button with smooth scrolling and entrance animation.
+- **Project showcase:** dedicated section with project descriptions and links to live demos and source code.
+- **Downloadable resume:** quick access to my professional resume.
 
-- **Troca de idiomas** (PT/EN) em tempo real
-- **Seções:** Sobre, Tecnologias, Experiência, Projetos e Contato
-- **Animações** com Motion, respeitando a preferência de movimento reduzido do sistema
-- **Responsivo** (mobile, tablet, desktop)
-- **Currículo** disponível para download
+## 🛠 Tech Stack
 
-## 🚀 Como Executar
+| Technology | Purpose |
+|---|---|
+| React 19 | User interface |
+| TypeScript | Static typing |
+| Vite | Development environment and build tool |
+| Tailwind CSS 4 | Styling |
+| i18next | Internationalization |
+| Motion | Animations and transitions |
+| Lucide React | Interface icons |
+| Lottie | Animated visual elements |
+
+## 📂 Project Structure
+
+```text
+src/
+├── assets/          # Images and static assets
+├── components/      # Reusable UI components
+├── locales/         # Translation files (EN, PT, ES)
+├── App.tsx          # Main application component
+├── i18n.ts          # Internationalization configuration
+└── index.css        # Global styles
+```
+
+## 💻 Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+1. Clone the repository:
 
 ```bash
 git clone https://github.com/LucasViniciusBermudes/React-Portfolio.git
+```
+
+2. Navigate to the project directory:
+
+```bash
 cd React-Portfolio
+```
+
+3. Install dependencies:
+
+```bash
 npm install
+```
+
+4. Start the development server:
+
+```bash
 npm run dev
 ```
 
-Para gerar a versão de produção: `npm run build`.
+### Production Build
+
+To generate the production-ready build:
+
+```bash
+npm run build
+```
+
+## 📬 Contact
+
+Feel free to explore my projects or get in touch.
+
+- **Portfolio:** [Live Website](https://react-portfolio-lake-seven.vercel.app/)
+- **GitHub:** [LucasViniciusBermudes](https://github.com/LucasViniciusBermudes)
+
+---
+
+<p align="center">
+  Developed with React, TypeScript, and a passion for building things.
+</p>
