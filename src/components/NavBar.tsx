@@ -6,6 +6,7 @@ import { FiChevronDown, FiMoon, FiSun } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "motion/react";
 import { IoMdDownload } from "react-icons/io";
+import { getCvPath } from "../utils/cv";
 
 type NavBarProps = {
   theme: "dark" | "light";
@@ -22,11 +23,17 @@ const NavBar = ({ theme, onToggleTheme }: NavBarProps) => {
   const { i18n, t } = useTranslation();
   const [showLangDropdown, setShowLangDropdown] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const activeLanguage = languages.find((language) => language.code === i18n.resolvedLanguage?.slice(0, 2)) ?? languages[0];
+  const activeLanguage =
+    languages.find(
+      (language) => language.code === i18n.resolvedLanguage?.slice(0, 2),
+    ) ?? languages[0];
 
   useEffect(() => {
     const handlePointerDown = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setShowLangDropdown(false);
       }
     };
@@ -53,17 +60,60 @@ const NavBar = ({ theme, onToggleTheme }: NavBarProps) => {
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
       className="site-nav mb-8 flex items-center justify-between py-6 md:mb-16"
     >
-      <a href="#top" className="flex items-center gap-3" aria-label="Lucas Vinicius - início">
-        <img className="h-10 w-10 select-none object-contain" src={logo} alt="Lucas Vinicius" />
-        <span className="hidden text-sm font-semibold tracking-wide sm:inline">LUCAS<span className="accent-text">.</span></span>
+      <a
+        href="#top"
+        className="flex items-center gap-3"
+        aria-label="Lucas Vinicius - início"
+      >
+        <img
+          className="h-10 w-10 select-none object-contain"
+          src={logo}
+          alt="Lucas Vinicius"
+        />
+        <span className="hidden text-sm font-semibold tracking-wide sm:inline">
+          LUCAS<span className="accent-text">.</span>
+        </span>
       </a>
 
       <div className="flex items-center gap-3 sm:gap-5">
-        <a href="https://linkedin.com/in/lucas-vinicius-bermudes" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="nav-icon"><FaLinkedin /></a>
-        <a href="https://github.com/LucasViniciusBermudes" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="nav-icon"><FaGithub /></a>
-        <a href="/assets/CV_LucasVinicius.pdf" download aria-label={t("contacts.cv")} title={t("contacts.cv")} className="nav-icon"><IoMdDownload /></a>
+        <a
+          href="https://linkedin.com/in/lucas-vinicius-bermudes"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          className="nav-icon"
+        >
+          <FaLinkedin />
+        </a>
+        <a
+          href="https://github.com/LucasViniciusBermudes"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          className="nav-icon"
+        >
+          <FaGithub />
+        </a>
 
-        <button type="button" onClick={onToggleTheme} aria-label={theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"} title={theme === "dark" ? "Light mode" : "Dark mode"} className="nav-icon theme-toggle">
+        <a
+          href={getCvPath()}
+          download
+          aria-label={t("contacts.cv")}
+          title={t("contacts.cv")}
+          className="nav-icon"
+        >
+          <IoMdDownload />
+        </a>
+
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          aria-label={
+            theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"
+          }
+          title={theme === "dark" ? "Light mode" : "Dark mode"}
+          className="nav-icon theme-toggle"
+        >
           {theme === "dark" ? <FiSun /> : <FiMoon />}
         </button>
 
@@ -77,8 +127,12 @@ const NavBar = ({ theme, onToggleTheme }: NavBarProps) => {
             className={`language-trigger ${showLangDropdown ? "is-open" : ""}`}
           >
             <GoGlobe className="text-base" />
-            <span>{activeLanguage.flag} {activeLanguage.short}</span>
-            <FiChevronDown className={`transition-transform duration-200 ${showLangDropdown ? "rotate-180" : ""}`} />
+            <span>
+              {activeLanguage.flag} {activeLanguage.short}
+            </span>
+            <FiChevronDown
+              className={`transition-transform duration-200 ${showLangDropdown ? "rotate-180" : ""}`}
+            />
           </button>
           <AnimatePresence>
             {showLangDropdown && (

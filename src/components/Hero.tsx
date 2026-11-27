@@ -2,6 +2,7 @@ import profilePic from "../assets/LucasViniciusProfile.webp";
 import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { FiArrowDownRight, FiDownload } from "react-icons/fi";
+import { getCvPath } from "../utils/cv";
 
 const introVariants = {
   hidden: { opacity: 0, y: 24 },
@@ -71,11 +72,7 @@ const Hero = () => {
           <a href="#projects" className="primary-button">
             {t("hero.projectsCta")} <FiArrowDownRight />
           </a>
-          <a
-            href="/assets/CV_LucasVinicius.pdf"
-            download
-            className="secondary-button"
-          >
+          <a href={getCvPath()} download className="secondary-button">
             <FiDownload /> {t("contacts.cv")}
           </a>
         </motion.div>
